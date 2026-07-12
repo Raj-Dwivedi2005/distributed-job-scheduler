@@ -53,7 +53,7 @@ export const getProjects = async (
   res: Response
 ) => {
   try {
-    const { organizationId } = req.params;
+    const organizationId = req.params.organizationId as string;
 
     const organization = await prisma.organization.findFirst({
       where: {
@@ -93,8 +93,8 @@ export const updateProject = async (
   res: Response
 ) => {
   try {
-    const { id } = req.params;
-    const { name } = req.body;
+    const id = req.params.id as string;
+    const name = req.body.name as string;
 
     const project = await prisma.project.findUnique({
       where: { id },
@@ -133,7 +133,7 @@ export const deleteProject = async (
   res: Response
 ) => {
   try {
-    const { id } = req.params;
+    const id = req.params.id as string;
 
     const project = await prisma.project.findUnique({
       where: { id },

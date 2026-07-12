@@ -64,8 +64,8 @@ export const updateOrganization = async (
   res: Response
 ) => {
   try {
-    const { id } = req.params;
-    const { name } = req.body;
+    const id = req.params.id as string;
+    const name = req.body.name as string;
 
     const organization = await prisma.organization.findFirst({
       where: {
@@ -105,7 +105,7 @@ export const deleteOrganization = async (
   res: Response
 ) => {
   try {
-    const { id } = req.params;
+    const id = req.params.id as string;
 
     const organization = await prisma.organization.findFirst({
       where: {

@@ -24,14 +24,21 @@ export const authenticate = (
     return;
   }
 
-  const token = authHeader.split(" ")[1];
+  const parts = authHeader.split(" ");
+  const token = parts[1];
+
+  if (!token) {
+    res.status(401).json({
+      message: "Access denied. Invalid token format.",
+    });
+    return;
+  }
 
   try {
-    
     const decoded = jwt.verify(
       token,
-      process.env.JWT_SECRET as string
-    ) as JwtPayload;
+      process.env.JWT_SECRET || ""
+    ) as any;
 
     req.user = decoded;
 
